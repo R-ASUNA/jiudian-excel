@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!-- saved from url=(0047)file:///C:/Users/msi-pc/Desktop/Untitled-1.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酒店修图确认表工具</title>
+    <script src="./酒店修图确认表工具_files/xlsx.full.min.js.下载"></script>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .form-control {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .btn-export {
+            background-color: #2196F3;
+        }
+        .btn-export:hover {
+            background-color: #0b7dda;
+        }
+        .btn-add {
+            background-color: #ff9800;
+        }
+        .btn-add:hover {
+            background-color: #e68a00;
+        }
+        .btn-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .instructions {
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>酒店修图确认表</h1>
+        
+        <div class="instructions">
+            <h3>使用说明：</h3>
+            <ol>
+                <li>填写或修改表格中的修图要求</li>
+                <li>点击"添加新项目"增加更多修图任务</li>
+                <li>完成填写后点击"导出Excel"保存文件</li>
+            </ol>
+        </div>
+
+        <table id="retouchingTable">
+            <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>项目名称</th>
+                    <th>图片编号</th>
+                    <th>风格倾向</th>
+                    <th>重点修图部位</th>
+                    <th>特殊要求</th>
+                    <th>客户对接人</th>
+                    <th>验收反馈</th>
+                    <th>返修排期</th>
+                    <th>完成状态</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><input type="text" class="form-control" placeholder="示例: XX酒店大堂"></td>
+                    <td><input type="text" class="form-control" placeholder="示例: 001-001"></td>
+                    <td>
+                        <select class="form-control">
+                            <option value="自然风格">自然风格</option>
+                            <option value="高饱和">高饱和</option>
+                            <option value="冷色调">冷色调</option>
+                            <option value="暖色调">暖色调</option>
+                            <option value="根据案例">根据案例(需填编号)</option>
+                        </select>
+                    </td>
+                    <td>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item"><input type="checkbox" id="bed1"> <label for="bed1">床品平整度</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="glass1"> <label for="glass1">玻璃反光</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="pool1"> <label for="pool1">泳池水色</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="floor1"> <label for="floor1">地面清洁</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="wall1"> <label for="wall1">墙面污渍</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="view1"> <label for="view1">窗外景观</label></div>
+                        </div>
+                        <input type="text" class="form-control" placeholder="其他要求" style="margin-top:5px;">
+                    </td>
+                    <td><input type="text" class="form-control" placeholder="示例: 移除左侧垃圾桶，电视屏幕需替换"></td>
+                    <td><input type="text" class="form-control" placeholder="示例: 张经理(138xxx)"></td>
+                    <td><input type="text" class="form-control" placeholder="验收意见"></td>
+                    <td><input type="date" class="form-control"></td>
+                    <td>
+                        <select class="form-control">
+                            <option value="未开始">未开始</option>
+                            <option value="进行中">进行中</option>
+                            <option value="已完成" selected="">已完成</option>
+                            <option value="已返修">已返修</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="btn-container">
+            <button class="btn btn-add" onclick="addNewRow()">添加新项目</button>
+            <button class="btn btn-export" onclick="exportToExcel()">导出Excel</button>
+        </div>
+    </div>
+
+    <script>
+        let rowCount = 1;
+
+        function addNewRow() {
+            rowCount++;
+            const table = document.getElementById("retouchingTable").getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            
+            newRow.innerHTML = `
+                <td>${rowCount}</td>
+                <td><input type="text" class="form-control" placeholder="项目名称"></td>
+                <td><input type="text" class="form-control" placeholder="图片编号"></td>
+                <td>
+                    <select class="form-control">
+                        <option value="自然风格">自然风格</option>
+                        <option value="高饱和">高饱和</option>
+                        <option value="冷色调">冷色调</option>
+                        <option value="暖色调">暖色调</option>
+                        <option value="根据案例">根据案例(需填编号)</option>
+                    </select>
+                </td>
+                <td>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox" id="bed${rowCount}"> <label for="bed${rowCount}">床品平整度</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="glass${rowCount}"> <label for="glass${rowCount}">玻璃反光</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="pool${rowCount}"> <label for="pool${rowCount}">泳池水色</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="floor${rowCount}"> <label for="floor${rowCount}">地面清洁</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="wall${rowCount}"> <label for="wall${rowCount}">墙面污渍</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="view${rowCount}"> <label for="view${rowCount}">窗外景观</label></div>
+                    </div>
+                    <input type="text" class="form-control" placeholder="其他要求" style="margin-top:5px;">
+                </td>
+                <td><input type="text" class="form-control" placeholder="特殊要求"></td>
+                <td><input type="text" class="form-control" placeholder="客户对接人"></td>
+                <td><input type="text" class="form-control" placeholder="验收意见"></td>
+                <td><input type="date" class="form-control"></td>
+                <td>
+                    <select class="form-control">
+                        <option value="未开始">未开始</option>
+                        <option value="进行中">进行中</option>
+                        <option value="已完成">已完成</option>
+                        <option value="已返修">已返修</option>
+                    </select>
+                </td>
+            `;
+        }
+
+        function exportToExcel() {
+            const table = document.getElementById("retouchingTable");
+            const workbook = XLSX.utils.table_to_book(table);
+            XLSX.writeFile(workbook, "酒店修图确认表.xlsx");
+        }
+    </script>
+
+</body></html>
